@@ -1,0 +1,21 @@
+# Release artifacts live in GitHub Release assets, not in Git history (spec 02 §10.3)
+*.pakat-ai
+*.tflite
+*.bin
+
+# Signing material — NEVER commit (spec 01 §14.5)
+*.key
+*.minisig
+manifest.sig
+signing/
+
+# Datasets that are not cleared for publication (spec 02 §10.3)
+training/raw/
+*.csv
+*.jsonl
+!evaluation/corpus-index.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
