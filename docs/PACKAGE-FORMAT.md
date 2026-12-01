@@ -6,30 +6,34 @@ first release (M3a); this document is the normative description until then.
 
 ## Package layout (`.pakat-ai` file)
 
+Format v1 (release 1.0.0) carried rules only. Format v2 (release
+1.1.0, app M3b) adds the ML artefact set for the `pakat-linear-1`
+runtime — a linear model over hashed n-gram features (spec 02
+§5.2's fastText-like option), so the model is data, not a binary
+blob:
+
 ```text
-pakat-ai-core-1.2.3.pakat-ai
-  manifest.json
-  model/
-    classifier.tflite
-    tokenizer.bin
-    labels.json
+pakat-ai-core-1.1.0.pakat-ai
+  manifest.json                     # product, version, versionCode, keyId,
+                                    # minAppVersionCode, changelog, files[]
   rules/
-    rules.json
-    sender-patterns.json
-    url-indicators.json
-    lexicon-fa.json
+    rules.json                      # the rule pack (always present)
+  model/
+    model.json                      # both linear heads, sparse weights
   metadata/
-    reason-codes.json
-    normalization-vectors.json
-    calibrator-params.json
-    personalization-limits.json     # includes D_max
+    calibrator-params.json          # §8.2 calibrator + T_warning/T_quarantine
+    personalization-limits.json     # D_max + profile schema window
   signatures/
-    manifest.sig                    # Ed25519 detached signature over canonical manifest
-    digests.sha256                  # SHA-256 of every file in the package (digest list, not a signature)
+    manifest.sig                    # Ed25519 detached signature over the
+                                    # manifest bytes as stored
+    digests.sha256                  # SHA-256 of manifest + payload files
 ```
 
-File names are illustrative; the actual structure is versioned and schema-validated.
-No executable files of any kind are permitted inside a package.
+The three ML files are **all-or-nothing**: a pack declaring any of
+them must declare and carry all three, each passing the app's
+strict parsers at install time, or the whole pack is rejected. A
+rules-only pack remains valid. No executable files of any kind are
+permitted inside a package; every path is allowlisted by the app.
 
 ## Update index: `updates/stable/ai-core.json`
 
