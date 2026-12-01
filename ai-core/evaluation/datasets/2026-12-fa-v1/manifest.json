@@ -1,0 +1,43 @@
+{
+ "version": "2026-12-fa-v1",
+ "seed": 20261201,
+ "templates": 114,
+ "splits": {
+  "train": {
+   "total": 3358,
+   "risky": 1890,
+   "byCategory": {
+    "PROMOTION": 855,
+    "BANKING_OTP": 450,
+    "PHISHING": 630,
+    "SCAM": 630,
+    "SERVICE": 450,
+    "PERSONAL": 343
+   }
+  },
+  "validation": {
+   "total": 1069,
+   "risky": 420,
+   "byCategory": {
+    "PHISHING": 210,
+    "PROMOTION": 270,
+    "SCAM": 210,
+    "SERVICE": 135,
+    "PERSONAL": 109,
+    "BANKING_OTP": 135
+   }
+  },
+  "test": {
+   "total": 1633,
+   "risky": 764,
+   "byCategory": {
+    "PROMOTION": 435,
+    "PHISHING": 280,
+    "SCAM": 274,
+    "BANKING_OTP": 225,
+    "PERSONAL": 194,
+    "SERVICE": 225
+   }
+  }
+ }
+}
