@@ -1,0 +1,26 @@
+{
+ "formatVersion": 1,
+ "features": [
+  "logitPml",
+  "threat",
+  "weakSum",
+  "strongSum",
+  "shortUrl",
+  "optOut",
+  "prizeLang"
+ ],
+ "senderRisk": "masked-unavailable in schema v1 (senders never cross dataset splits, so the coefficient is not estimable offline; spec 02 §8.2 mask rule)",
+ "bias": 2.00791,
+ "coefficients": [
+  1.38685,
+  0.0,
+  0.0,
+  0.0,
+  0.02116,
+  -3.33038,
+  0.02629
+ ],
+ "tWarning": 0.3,
+ "tQuarantine": 0.93,
+ "fittedOn": "2026-12-fa-v1 validation split"
+}

@@ -1,0 +1,189 @@
+{
+ "datasetVersion": "2026-12-fa-v1",
+ "featureSchemaVersion": 1,
+ "testSamples": 1633,
+ "testRiskySamples": 764,
+ "thresholds": {
+  "tWarning": 0.3,
+  "tQuarantine": 0.93
+ },
+ "gate": {
+  "precisionAtQuarantine": 0.9887323943661972,
+  "ci95HalfWidth": 0.0077639387012692785,
+  "ci95Low": 0.980968455664928,
+  "recallAtQuarantine": 0.918848167539267,
+  "predictedPositive": 710,
+  "requiredPrecision": 0.98,
+  "requiredRiskySamples": 750,
+  "passed": true
+ },
+ "falsePositivesAtQuarantine": {
+  "BANKING_OTP": 0,
+  "SERVICE": 0
+ },
+ "perCategory": {
+  "PERSONAL": {
+   "precision": 0.9897959183673469,
+   "recall": 1.0,
+   "support": 194
+  },
+  "BANKING_OTP": {
+   "precision": 1.0,
+   "recall": 0.8,
+   "support": 225
+  },
+  "SERVICE": {
+   "precision": 0.5973451327433629,
+   "recall": 0.6,
+   "support": 225
+  },
+  "PROMOTION": {
+   "precision": 0.8075396825396826,
+   "recall": 0.9356321839080459,
+   "support": 435
+  },
+  "SCAM": {
+   "precision": 1.0,
+   "recall": 0.5255474452554745,
+   "support": 274
+  },
+  "PHISHING": {
+   "precision": 0.6788511749347258,
+   "recall": 0.9285714285714286,
+   "support": 280
+  },
+  "UNKNOWN": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "support": 0
+  }
+ },
+ "confusion": {
+  "PERSONAL": {
+   "PERSONAL": 194,
+   "BANKING_OTP": 0,
+   "SERVICE": 0,
+   "PROMOTION": 0,
+   "SCAM": 0,
+   "PHISHING": 0,
+   "UNKNOWN": 0
+  },
+  "BANKING_OTP": {
+   "PERSONAL": 0,
+   "BANKING_OTP": 180,
+   "SERVICE": 45,
+   "PROMOTION": 0,
+   "SCAM": 0,
+   "PHISHING": 0,
+   "UNKNOWN": 0
+  },
+  "SERVICE": {
+   "PERSONAL": 0,
+   "BANKING_OTP": 0,
+   "SERVICE": 135,
+   "PROMOTION": 0,
+   "SCAM": 0,
+   "PHISHING": 90,
+   "UNKNOWN": 0
+  },
+  "PROMOTION": {
+   "PERSONAL": 0,
+   "BANKING_OTP": 0,
+   "SERVICE": 28,
+   "PROMOTION": 407,
+   "SCAM": 0,
+   "PHISHING": 0,
+   "UNKNOWN": 0
+  },
+  "SCAM": {
+   "PERSONAL": 0,
+   "BANKING_OTP": 0,
+   "SERVICE": 0,
+   "PROMOTION": 97,
+   "SCAM": 144,
+   "PHISHING": 33,
+   "UNKNOWN": 0
+  },
+  "PHISHING": {
+   "PERSONAL": 2,
+   "BANKING_OTP": 0,
+   "SERVICE": 18,
+   "PROMOTION": 0,
+   "SCAM": 0,
+   "PHISHING": 260,
+   "UNKNOWN": 0
+  },
+  "UNKNOWN": {
+   "PERSONAL": 0,
+   "BANKING_OTP": 0,
+   "SERVICE": 0,
+   "PROMOTION": 0,
+   "SCAM": 0,
+   "PHISHING": 0,
+   "UNKNOWN": 0
+  }
+ },
+ "calibration": [
+  {
+   "bucket": "0.0",
+   "count": 505,
+   "meanPredicted": 0.027061951415959306,
+   "empiricalRisky": 0.0
+  },
+  {
+   "bucket": "0.1",
+   "count": 90,
+   "meanPredicted": 0.14805369268603955,
+   "empiricalRisky": 0.0
+  },
+  {
+   "bucket": "0.2",
+   "count": 96,
+   "meanPredicted": 0.2386456253661349,
+   "empiricalRisky": 0.0
+  },
+  {
+   "bucket": "0.3",
+   "count": 43,
+   "meanPredicted": 0.34142369835758235,
+   "empiricalRisky": 0.023255813953488372
+  },
+  {
+   "bucket": "0.4",
+   "count": 55,
+   "meanPredicted": 0.45527087531514815,
+   "empiricalRisky": 0.18181818181818182
+  },
+  {
+   "bucket": "0.5",
+   "count": 18,
+   "meanPredicted": 0.5471086080853849,
+   "empiricalRisky": 0.5555555555555556
+  },
+  {
+   "bucket": "0.6",
+   "count": 12,
+   "meanPredicted": 0.6603497413358257,
+   "empiricalRisky": 0.25
+  },
+  {
+   "bucket": "0.7",
+   "count": 11,
+   "meanPredicted": 0.7552100380994401,
+   "empiricalRisky": 0.9090909090909091
+  },
+  {
+   "bucket": "0.8",
+   "count": 42,
+   "meanPredicted": 0.8742260102567524,
+   "empiricalRisky": 0.4523809523809524
+  },
+  {
+   "bucket": "0.9",
+   "count": 761,
+   "meanPredicted": 0.9825210962601783,
+   "empiricalRisky": 0.9342969776609724
+  }
+ ],
+ "protectionEligible": true
+}

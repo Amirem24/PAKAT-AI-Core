@@ -1,0 +1,33 @@
+name: ai-core-pipeline
+
+# The auditable precision-gate pipeline (spec 02 §5.4): regenerate
+# the dataset (leakage properties asserted by the generator), train
+# both heads, fit the calibrator on validation, evaluate once on
+# the untouched test split, and fail if the gate did not pass.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  train-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==1.26.4
+      - name: Regenerate dataset (asserts split hygiene)
+        run: python3 ai-core/tools/generate_dataset.py
+      - name: Train, calibrate, evaluate
+        run: python3 ai-core/tools/train.py
+      - name: Gate must pass on the shipped artefacts
+        run: |
+          python3 - <<'EOF'
+          import json
+          report = json.load(open("ai-core/training/output/2026-12-v1/evaluation-report.json"))
+          gate = report["gate"]
+          print(gate)
+          assert gate["passed"], "precision gate FAILED"
+          assert report["falsePositivesAtQuarantine"]["BANKING_OTP"] == 0
+          EOF

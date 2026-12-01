@@ -1,0 +1,141 @@
+{
+  "packId": "baseline-fa",
+  "version": 1,
+  "rules": [
+    {
+      "id": "promo-optout-11",
+      "category": "PROMOTION",
+      "matchType": "REGEX_LIMITED",
+      "pattern": "لغو\\s*11",
+      "weight": 0.35,
+      "reasonCode": "PROMOTIONAL_OPT_OUT_MARKER",
+      "weak": true
+    },
+    {
+      "id": "bulk-sender-3000",
+      "category": "PROMOTION",
+      "matchType": "SENDER_PREFIX",
+      "pattern": "3000",
+      "weight": 0.2,
+      "reasonCode": "BULK_SENDER_PATTERN",
+      "weak": true
+    },
+    {
+      "id": "bulk-sender-5000",
+      "category": "PROMOTION",
+      "matchType": "SENDER_PREFIX",
+      "pattern": "5000",
+      "weight": 0.2,
+      "reasonCode": "BULK_SENDER_PATTERN",
+      "weak": true
+    },
+    {
+      "id": "bulk-sender-9000-pattern",
+      "category": "PROMOTION",
+      "matchType": "SENDER_PATTERN",
+      "pattern": "989000*",
+      "weight": 0.2,
+      "reasonCode": "BULK_SENDER_PATTERN",
+      "weak": true
+    },
+    {
+      "id": "prize-word",
+      "category": "SCAM",
+      "matchType": "TOKEN",
+      "pattern": "جایزه",
+      "weight": 0.25,
+      "reasonCode": "PRIZE_OR_URGENT_MONEY_LANGUAGE",
+      "weak": true
+    },
+    {
+      "id": "winner-word",
+      "category": "SCAM",
+      "matchType": "TOKEN",
+      "pattern": "برنده",
+      "weight": 0.2,
+      "reasonCode": "PRIZE_OR_URGENT_MONEY_LANGUAGE",
+      "weak": true
+    },
+    {
+      "id": "account-block-threat",
+      "category": "SCAM",
+      "matchType": "EXACT",
+      "pattern": "مسدود خواهد شد",
+      "weight": 0.35,
+      "reasonCode": "PRIZE_OR_URGENT_MONEY_LANGUAGE",
+      "weak": true
+    },
+    {
+      "id": "claim-prize-phrase",
+      "category": "SCAM",
+      "matchType": "EXACT",
+      "pattern": "برای دریافت جایزه",
+      "weight": 0.3,
+      "reasonCode": "PRIZE_OR_URGENT_MONEY_LANGUAGE",
+      "weak": true
+    },
+    {
+      "id": "discount-word",
+      "category": "PROMOTION",
+      "matchType": "TOKEN",
+      "pattern": "تخفیف",
+      "weight": 0.2,
+      "reasonCode": "PROMOTIONAL_OFFER",
+      "weak": true
+    },
+    {
+      "id": "special-sale-phrase",
+      "category": "PROMOTION",
+      "matchType": "EXACT",
+      "pattern": "فروش ویژه",
+      "weight": 0.2,
+      "reasonCode": "PROMOTIONAL_OFFER",
+      "weak": true
+    },
+    {
+      "id": "shorturl-bitly",
+      "category": "PHISHING",
+      "matchType": "DOMAIN",
+      "pattern": "bit.ly",
+      "weight": 0.3,
+      "reasonCode": "SHORT_URL_DETECTED",
+      "weak": true
+    },
+    {
+      "id": "shorturl-tinyurl",
+      "category": "PHISHING",
+      "matchType": "DOMAIN",
+      "pattern": "tinyurl.com",
+      "weight": 0.3,
+      "reasonCode": "SHORT_URL_DETECTED",
+      "weak": true
+    },
+    {
+      "id": "shorturl-isgd",
+      "category": "PHISHING",
+      "matchType": "DOMAIN",
+      "pattern": "is.gd",
+      "weight": 0.3,
+      "reasonCode": "SHORT_URL_DETECTED",
+      "weak": true
+    },
+    {
+      "id": "shorturl-cuttly",
+      "category": "PHISHING",
+      "matchType": "DOMAIN",
+      "pattern": "cutt.ly",
+      "weight": 0.3,
+      "reasonCode": "SHORT_URL_DETECTED",
+      "weak": true
+    },
+    {
+      "id": "shorturl-rbgy",
+      "category": "PHISHING",
+      "matchType": "DOMAIN",
+      "pattern": "rb.gy",
+      "weight": 0.3,
+      "reasonCode": "SHORT_URL_DETECTED",
+      "weak": true
+    }
+  ]
+}
