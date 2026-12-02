@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Amirem24/PAKAT-AI-Core/ai-core/schemas/rules.schema.json",
+  "title": "PAKAT AI Core rule pack (rules/rules.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["packId", "version", "rules"],
+  "properties": {
+    "packId": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "transactionalSenders": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "matchType", "pattern", "weight", "reasonCode", "weak"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "category": {
+            "type": "string",
+            "enum": ["PERSONAL", "BANKING_OTP", "SERVICE", "PROMOTION", "SCAM", "PHISHING", "UNKNOWN"]
+          },
+          "matchType": {
+            "type": "string",
+            "enum": ["EXACT", "SENDER_PREFIX", "TOKEN", "DOMAIN", "SENDER_PATTERN", "REGEX_LIMITED"]
+          },
+          "pattern": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "reasonCode": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+          "weak": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

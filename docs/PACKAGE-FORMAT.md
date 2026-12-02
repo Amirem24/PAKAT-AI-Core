@@ -1,8 +1,11 @@
 # PAKAT AI Core — Package Format
 
 Public contract between this repository and the PAKAT app (spec 02 §10.4, §10.5, §11).
-The versioned JSON schemas land in [`/ai-core/schemas/`](../ai-core/schemas/) with the
-first release (M3a); this document is the normative description until then.
+The versioned JSON schemas live in [`/ai-core/schemas/`](../ai-core/schemas/)
+(`manifest.schema.json`, `rules.schema.json`, `update-index.schema.json`;
+validate shipped artefacts with `ai-core/tools/validate_schemas.py`). This
+document remains the normative description of the layout and the app-side
+validation order.
 
 ## Package layout (`.pakat-ai` file)
 

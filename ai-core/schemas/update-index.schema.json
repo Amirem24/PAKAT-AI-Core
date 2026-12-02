@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Amirem24/PAKAT-AI-Core/ai-core/schemas/update-index.schema.json",
+  "title": "PAKAT AI Core signed update index (updates/<channel>/ai-core.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["product", "channel", "version", "versionCode", "keyId", "minAppVersionCode", "packageUrl", "packageSize", "packageSha256", "publishedAt"],
+  "properties": {
+    "product": { "const": "PAKAT_AI_CORE" },
+    "channel": { "type": "string", "enum": ["stable", "beta"] },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "versionCode": { "type": "integer", "minimum": 1 },
+    "keyId": { "type": "string", "pattern": "^pakat-ai-[0-9]{4}-[0-9]+$" },
+    "minAppVersionCode": { "type": "integer", "minimum": 1 },
+    "packageUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "packageSize": { "type": "integer", "minimum": 1 },
+    "packageSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "publishedAt": { "type": "string", "format": "date-time" },
+    "changelog": { "type": "array", "items": { "type": "string" } },
+    "protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligible"],
+      "properties": {
+        "eligible": { "type": "boolean" },
+        "precision": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ci95": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number", "minimum": 0, "maximum": 1 }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "evalDatasetRef": { "type": "string" },
+        "testSamples": { "type": "integer", "minimum": 0 },
+        "riskySamples": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
